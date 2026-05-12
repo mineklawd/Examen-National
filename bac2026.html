@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الباكالوريا 2026 🎯</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Bebas+Neue&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f59e0b;
+    --gold-light: #fcd34d;
+    --gold-glow: rgba(245,158,11,0.25);
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --border: rgba(255,255,255,0.07);
+    --svt: #22c55e;
+    --svt-bg: rgba(34,197,94,0.1);
+    --phys: #ef4444;
+    --phys-bg: rgba(239,68,68,0.1);
+    --math: #3b82f6;
+    --math-bg: rgba(59,130,246,0.1);
+    --chimie: #a855f7;
+    --chimie-bg: rgba(168,85,247,0.1);
+    --eng: #06b6d4;
+    --eng-bg: rgba(6,182,212,0.1);
+    --philo: #f97316;
+    --philo-bg: rgba(249,115,22,0.1);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --radius: 14px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- PARTICLE BG ---- */
+  #particles { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, #0a0f1a 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.012) 2px, rgba(255,255,255,0.012) 4px);
+    pointer-events:none;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 32px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 99px;
+    padding: 5px 16px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  /* ---- COUNTDOWN ---- */
+  .countdown-wrap {
+    animation: fadeDown 0.6s 0.3s ease both;
+    margin-bottom: 8px;
+  }
+  .countdown-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cd-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .cd-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 10vw, 76px);
+    line-height: 1;
+    color: white;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    width: clamp(72px, 16vw, 110px);
+    text-align: center;
+    padding: 10px 4px 8px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cd-num::after {
+    content:'';
+    position:absolute;
+    left:0; right:0; top:50%; height:1px;
+    background: rgba(0,0,0,0.5);
+  }
+  .cd-unit {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .cd-sep {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1.2;
+    margin-top: -4px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:0.1} }
+
+  .exam-dates {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    animation: fadeDown 0.6s 0.4s ease both;
+  }
+  .exam-pill {
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #fca5a5;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* ---- PROGRESS BAR ---- */
+  .progress-section {
+    position: relative; z-index:1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .progress-title { font-size: 13px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .progress-pct { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--gold); }
+  .progress-bar-outer {
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #f97316);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    position: relative;
+  }
+  .progress-bar-inner::after {
+    content:'';
+    position:absolute; right:0; top:0; bottom:0; width:20px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+    animation: shine 1.5s infinite;
+  }
+  @keyframes shine { 0%{opacity:0} 50%{opacity:1} 100%{opacity:0} }
+
+  /* Subject pills */
+  .subject-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+  .sub-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .sub-stat:hover { transform: translateY(-1px); }
+  .sub-stat.active { filter: brightness(1.3); box-shadow: 0 0 14px var(--glow); }
+  .sub-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  /* ---- MAIN CONTENT ---- */
+  .main {
+    position: relative; z-index:1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* Section title */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background: var(--border);
+  }
+
+  /* ---- DAY CARD ---- */
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(.4,0,.2,1);
+    animation: fadeUp 0.5s ease both;
+  }
+  .day-card:hover { border-color: rgba(255,255,255,0.13); }
+  .day-card.today { border-color: var(--gold) !important; box-shadow: 0 0 20px var(--gold-glow); }
+  .day-card.done { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.03); }
+  .day-card.past { opacity: 0.6; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .day-header:hover { background: rgba(255,255,255,0.03); }
+
+  .day-num-wrap { position:relative; flex-shrink:0; }
+  .day-num {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-card.today .day-num { background: var(--gold); color: #000; border-color: var(--gold); }
+  .day-card.done .day-num { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.5); color: #22c55e; }
+
+  .day-info { flex: 1; min-width: 0; }
+  .day-date { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .day-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .mini-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  .day-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .day-pct { font-family:'Bebas Neue', sans-serif; font-size:18px; color:var(--muted); min-width:40px; text-align:left; }
+  .day-arrow {
+    width:24px; height:24px;
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted);
+    background: var(--bg3);
+    transition: all 0.3s;
+    font-size:12px;
+  }
+  .day-card.open .day-arrow { transform:rotate(90deg); color:var(--gold); background:var(--gold-glow); }
+
+  /* Day body */
+  .day-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+  }
+  .day-body-inner { padding: 0 16px 14px; display:flex; flex-direction:column; gap:7px; }
+
+  /* Topic item */
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .topic-item:hover { border-color: rgba(255,255,255,0.12); transform: translateX(-2px); }
+  .topic-item.checked { opacity: 0.55; }
+  .topic-item.checked .topic-name { text-decoration: line-through; color: var(--muted); }
+
+  .checkbox {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    background: transparent;
+    font-size: 11px;
+    color: white;
+  }
+  .topic-item.checked .checkbox {
+    background: #22c55e;
+    border-color: #22c55e;
+  }
+
+  .topic-sub-label {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .topic-name { font-size: 14px; flex:1; }
+
+  /* ---- EXTRA DAYS ---- */
+  .extra-card {
+    background: var(--bg2);
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .extra-label { color: #94a3b8; font-size: 14px; }
+  .extra-date { color: var(--muted); font-size: 13px; }
+
+  /* ---- EXAM CARDS ---- */
+  .exam-card {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exam-card::before {
+    content:'';
+    position:absolute; right:0; top:0; bottom:0; width:3px;
+    background: linear-gradient(180deg, #ef4444, #dc2626);
+  }
+  .exam-card-label { color: #fca5a5; font-size: 14px; font-weight: 700; }
+  .exam-card-date { color: #f87171; font-size: 13px; }
+
+  /* ---- TIPS ---- */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: all 0.25s;
+  }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .tip-icon { font-size: 22px; flex-shrink:0; margin-top:1px; }
+  .tip-text { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+  .tip-text strong { color: var(--text); display: block; margin-bottom: 3px; }
+
+  /* ---- MOTIVATIONAL FOOTER ---- */
+  .moti {
+    text-align: center;
+    padding: 32px 20px 16px;
+    position:relative; z-index:1;
+  }
+  .moti-text {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--gold), #f97316, var(--gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .moti-sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  /* ---- STREAK BADGE ---- */
+  .streak-badge {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #000;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 24px;
+    border-radius: 99px;
+    box-shadow: 0 8px 32px rgba(245,158,11,0.4);
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+    white-space: nowrap;
+  }
+  .streak-badge.show { transform: translateX(-50%) translateY(0); }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius:3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:translateY(0)} }
+
+  /* TODAY PULSE */
+  .today-badge {
+    display:inline-block;
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 99px;
+    letter-spacing: 1px;
+    margin-right: 6px;
+    vertical-align: middle;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 var(--gold-glow)} 50%{box-shadow:0 0 0 6px transparent} }
+
+  /* Filter active */
+  .filter-all.active { background:rgba(245,158,11,0.15); border-color: var(--gold); color:var(--gold); }
+
+  /* Responsive */
+  @media(max-width:480px) {
+    .cd-num { width:58px; font-size:38px; }
+    .cd-sep { font-size:36px; }
+    .hero-inner { padding:28px 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ الباكالوريا 2026</div>
+    <h1 class="hero-title">خطة الـ <span>20 يوم</span><br>للنجاح 🎯</h1>
+    <p class="hero-sub">من 13 ماي إلى 3 يونيو · الهدف: أكثر من 15/20</p>
+
+    <div class="countdown-wrap">
+      <div class="countdown-label">⏱ الوقت المتبقي للامتحان الوطني</div>
+      <div class="countdown">
+        <div class="cd-block">
+          <div class="cd-num" id="cd-days">00</div>
+          <div class="cd-unit">يوم</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-unit">ساعة</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="cd-mins">00</div>
+          <div class="cd-unit">دقيقة</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="cd-secs">00</div>
+          <div class="cd-unit">ثانية</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-dates">
+      <span class="exam-pill">📅 4 يونيو</span>
+      <span class="exam-pill">📅 5 يونيو</span>
+      <span class="exam-pill">📅 6 يونيو</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-header">
+    <span class="progress-title">التقدم الإجمالي</span>
+    <span class="progress-pct" id="pct-text">0%</span>
+  </div>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="main-bar" style="width:0%"></div>
+  </div>
+  <div id="sub-stats" class="subject-stats"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- DAYS -->
+  <div class="section-label">📋 الجدول اليومي</div>
+  <div id="days-container"></div>
+
+  <!-- EXTRA -->
+  <div class="section-label" style="margin-top:24px;">🎁 أيام احتياطية</div>
+  <div class="extra-card">
+    <span class="extra-label">🔄 مراجعة عامة شاملة</span>
+    <span class="extra-date">2 يونيو</span>
+  </div>
+  <div class="extra-card">
+    <span class="extra-label">😴 راحة تامة — لا دراسة اليوم</span>
+    <span class="extra-date">3 يونيو</span>
+  </div>
+
+  <!-- EXAM -->
+  <div class="section-label" style="margin-top:24px;">🏆 يوم الامتحان الوطني</div>
+  <div class="exam-card"><span class="exam-card-label">الامتحان الوطني — اليوم الأول</span><span class="exam-card-date">4 يونيو 2026</span></div>
+  <div class="exam-card"><span class="exam-card-label">الامتحان الوطني — اليوم الثاني</span><span class="exam-card-date">5 يونيو 2026</span></div>
+  <div class="exam-card"><span class="exam-card-label">الامتحان الوطني — اليوم الثالث</span><span class="exam-card-date">6 يونيو 2026</span></div>
+
+  <!-- TIPS -->
+  <div class="section-label" style="margin-top:24px;">💡 نصائح للحصول على +15</div>
+  <div class="tips-grid">
+    <div class="tip-card"><span class="tip-icon">📗</span><div class="tip-text"><strong>SVT</strong>ركز على رسم المخططات وشرحها كاملاً. الجزء الجيني و ATP و العضلة هي الأكثر تكراراً في الوطني.</div></div>
+    <div class="tip-card"><span class="tip-icon">🧪</span><div class="tip-text"><strong>Chimie</strong>حل حسابات التطبيق يومياً. الدوساج والتوازن من الأسئلة المضمونة. احفظ الصيغ جيداً.</div></div>
+    <div class="tip-card"><span class="tip-icon">📖</span><div class="tip-text"><strong>الفلسفة</strong>لكل درس: إشكالية واضحة، أطروحة، نقيضة، تركيب. 3 صفحات جيدة أفضل من 7 صفحات فارغة.</div></div>
+    <div class="tip-card"><span class="tip-icon">🇬🇧</span><div class="tip-text"><strong>English</strong>تدرب على كتابة Email كامل وArticle كامل كل يوم. الـ Grammar يجي تلقائياً بالتكرار.</div></div>
+    <div class="tip-card"><span class="tip-icon">⚛️</span><div class="tip-text"><strong>Physique</strong>الأمواج والنووي — حل الامتحانات السابقة 2022-2025. نفس الأسئلة تتكرر كثيراً!</div></div>
+    <div class="tip-card"><span class="tip-icon">🔢</span><div class="tip-text"><strong>Math</strong>راجع التعريفات والصيغ قبل النوم. Les Suites et les Complexes غالباً في نفس الورقة.</div></div>
+    <div class="tip-card"><span class="tip-icon">😴</span><div class="tip-text"><strong>النوم</strong>7-8 ساعات ضرورية. الدماغ يحفظ أثناء النوم. لا تذاكر بعد منتصف الليل خلال الأسبوع الأخير.</div></div>
+    <div class="tip-card"><span class="tip-icon">💧</span><div class="tip-text"><strong>الصحة</strong>اشرب ماء كافياً، خذ استراحة 10 دقائق كل ساعة. جسم صحي = تركيز أفضل.</div></div>
+  </div>
+
+</div>
+
+<!-- MOTI FOOTER -->
+<div class="moti">
+  <div class="moti-text">أنت قادر على الـ 15 وأكثر! 🌟</div>
+  <div class="moti-sub">كل خانة تحددها هي خطوة نحو النجاح · بالتوفيق 💪</div>
+</div>
+
+<!-- STREAK BADGE -->
+<div class="streak-badge" id="streak-badge">🔥 أحسنت!</div>
+
+<script>
+// ---- DATA ----
+const SUBJECTS = {
+  SVT:     { color:'#22c55e', bg:'rgba(34,197,94,0.12)',   border:'rgba(34,197,94,0.35)'   },
+  Physique:{ color:'#ef4444', bg:'rgba(239,68,68,0.12)',   border:'rgba(239,68,68,0.35)'   },
+  Math:    { color:'#3b82f6', bg:'rgba(59,130,246,0.12)',  border:'rgba(59,130,246,0.35)'  },
+  Chimie:  { color:'#a855f7', bg:'rgba(168,85,247,0.12)',  border:'rgba(168,85,247,0.35)'  },
+  English: { color:'#06b6d4', bg:'rgba(6,182,212,0.12)',   border:'rgba(6,182,212,0.35)'   },
+  Philo:   { color:'#f97316', bg:'rgba(249,115,22,0.12)',  border:'rgba(249,115,22,0.35)', label:'الفلسفة' },
+};
+
+const PLAN = [
+  { day:1,  date:'الثلاثاء 13 ماي',    items:[{sub:'Physique',topic:'Mécanique'},{sub:'SVT',topic:'Géologie'}] },
+  { day:2,  date:'الأربعاء 14 ماي',    items:[{sub:'SVT',topic:'Géologie'},{sub:'Philo',topic:'مفهوم الشخص'}] },
+  { day:3,  date:'الخميس 15 ماي',      items:[{sub:'SVT',topic:'Géologie'},{sub:'Math',topic:'Étude de fonction'}] },
+  { day:4,  date:'الجمعة 16 ماي',      items:[{sub:'SVT',topic:'Pollution'},{sub:'Chimie',topic:'Transformation lente & rapide'}] },
+  { day:5,  date:'السبت 17 ماي',       items:[{sub:'SVT',topic:'Pollution'},{sub:'Chimie',topic:'Acide-Base'}] },
+  { day:6,  date:'الأحد 18 ماي',       items:[{sub:'SVT',topic:'Nature de l\'Information'},{sub:'Philo',topic:'مفهوم الغير'}] },
+  { day:7,  date:'الاثنين 19 ماي',     items:[{sub:'SVT',topic:'Expression de l\'I.N.G'},{sub:'Physique',topic:'Nucléaire'}] },
+  { day:8,  date:'الثلاثاء 20 ماي',    items:[{sub:'SVT',topic:'Transfert de l\'I.N.G'},{sub:'Philo',topic:'مفهوم النظرية والتجربة'}] },
+  { day:9,  date:'الأربعاء 21 ماي',    items:[{sub:'SVT',topic:'Loi Statistique'},{sub:'Philo',topic:'مفهوم الحقيقة'}] },
+  { day:10, date:'الخميس 22 ماي',      items:[{sub:'SVT',topic:'ATP'},{sub:'Physique',topic:'Nucléaire'},{sub:'Math',topic:'Proba & Géo'}] },
+  { day:11, date:'الجمعة 23 ماي',      items:[{sub:'SVT',topic:'Muscle'},{sub:'Philo',topic:'مراجعة شاملة'},{sub:'English',topic:'إجابة من اثنين'}] },
+  { day:12, date:'السبت 24 ماي',       items:[{sub:'SVT',topic:'Préparation exam'},{sub:'Physique',topic:'Les Ondes'},{sub:'English',topic:'Writing an Email'}] },
+  { day:13, date:'الأحد 25 ماي',       items:[{sub:'Physique',topic:'Les Ondes'},{sub:'Math',topic:'Nombres Complexes'},{sub:'English',topic:'Writing an Article'}] },
+  { day:14, date:'الاثنين 26 ماي',     items:[{sub:'Physique',topic:'Les Ondes'},{sub:'SVT',topic:'Préparation exam'},{sub:'English',topic:'Writing'}] },
+  { day:15, date:'الثلاثاء 27 ماي',    items:[{sub:'Physique',topic:'Préparation exam'},{sub:'Math',topic:'Les Suites'},{sub:'English',topic:'Verb Forms'}] },
+  { day:16, date:'الأربعاء 28 ماي',    items:[{sub:'Math',topic:'Les Suites'},{sub:'Chimie',topic:'Court & Suivi de réaction'},{sub:'English',topic:'Phrases & Verbes'}] },
+  { day:17, date:'الخميس 29 ماي',      items:[{sub:'Chimie',topic:'T.C. dans les 2 sens'},{sub:'English',topic:'Reported Speech'}] },
+  { day:18, date:'الجمعة 30 ماي',      items:[{sub:'Chimie',topic:'État d\'équilibre & Suivi'},{sub:'English',topic:'Passive Voice'}] },
+  { day:19, date:'السبت 31 ماي',       items:[{sub:'Chimie',topic:'Acide-Base'},{sub:'English',topic:'Relative Pronouns'}] },
+  { day:20, date:'الأحد 1 يونيو',      items:[{sub:'Chimie',topic:'Dosage'},{sub:'English',topic:'Word Formation'}] },
+];
+
+// Plan start date: May 13, 2026
+const PLAN_START = new Date(2026, 4, 13); // month is 0-indexed
+const EXAM_DATE  = new Date(2026, 5, 4);  // June 4
+
+// ---- STATE ----
+const saved = JSON.parse(localStorage.getItem('bac2026') || '{}');
+let completed = saved;
+
+function saveState() {
+  localStorage.setItem('bac2026', JSON.stringify(completed));
+}
+
+// ---- COUNTDOWN ----
+function updateCountdown() {
+  const now = new Date();
+  const diff = EXAM_DATE - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    return;
+  }
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000) / 60000);
+  const secs  = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ---- GET TODAY'S DAY INDEX ----
+function getTodayDayIdx() {
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const start = new Date(PLAN_START);
+  start.setHours(0,0,0,0);
+  const diff = Math.floor((now - start) / 86400000);
+  return diff; // 0-based index
+}
+
+// ---- PROGRESS CALCULATION ----
+function calcProgress() {
+  const total = PLAN.reduce((a,d)=>a+d.items.length, 0);
+  const done  = Object.values(completed).filter(Boolean).length;
+  return { total, done, pct: total ? Math.round(done/total*100) : 0 };
+}
+
+function calcSubjectProgress() {
+  const counts = {};
+  const dones = {};
+  PLAN.forEach((d,di)=>d.items.forEach((it,ii)=>{
+    counts[it.sub] = (counts[it.sub]||0)+1;
+    if(completed[`${di}-${ii}`]) dones[it.sub] = (dones[it.sub]||0)+1;
+  }));
+  return { counts, dones };
+}
+
+// ---- RENDER PROGRESS ----
+function renderProgress() {
+  const {total,done,pct} = calcProgress();
+  document.getElementById('pct-text').textContent = pct + '%';
+  document.getElementById('main-bar').style.width = pct + '%';
+
+  const {counts,dones} = calcSubjectProgress();
+  const container = document.getElementById('sub-stats');
+  container.innerHTML = '';
+  Object.entries(SUBJECTS).forEach(([key,s])=>{
+    if(!counts[key]) return;
+    const d = dones[key]||0;
+    const c = counts[key];
+    const sp = Math.round(d/c*100);
+    const label = s.label || key;
+    const el = document.createElement('div');
+    el.className = 'sub-stat';
+    el.style.color = s.color;
+    el.style.background = s.bg;
+    el.style.borderColor = s.border;
+    el.style.setProperty('--glow', s.color);
+    el.innerHTML = `<span class="sub-dot" style="background:${s.color}"></span>${label} <span style="opacity:0.7">${d}/${c}</span>`;
+    container.appendChild(el);
+  });
+}
+
+// ---- RENDER DAYS ----
+function renderDays() {
+  const container = document.getElementById('days-container');
+  container.innerHTML = '';
+  const todayIdx = getTodayDayIdx();
+
+  PLAN.forEach((d, di) => {
+    const isToday = di === todayIdx;
+    const isPast  = di < todayIdx;
+    const allItems = d.items.length;
+    const doneItems = d.items.filter((_,ii)=>completed[`${di}-${ii}`]).length;
+    const pct = allItems ? Math.round(doneItems/allItems*100) : 0;
+    const allDone = doneItems === allItems;
+
+    const card = document.createElement('div');
+    card.className = `day-card${isToday?' today':''}${allDone?' done':''}${isPast&&!allDone?' past':''}`;
+    card.style.animationDelay = (di * 0.03) + 's';
+
+    // Subjects preview
+    const subPills = [...new Set(d.items.map(i=>i.sub))].map(sub=>{
+      const s = SUBJECTS[sub];
+      return `<span class="mini-pill" style="background:${s.bg};color:${s.color};border:1px solid ${s.border}">${s.label||sub}</span>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="day-header" onclick="toggleDay(${di})">
+        <div class="day-num-wrap">
+          <div class="day-num">${allDone ? '✓' : d.day}</div>
+        </div>
+        <div class="day-info">
+          <div class="day-date">${isToday?'<span class="today-badge">اليوم</span>':''}${d.date}</div>
+          <div class="day-subjects">${subPills}</div>
+        </div>
+        <div class="day-right">
+          <span class="day-pct" style="color:${pct===100?'#22c55e':pct>0?'#f59e0b':'var(--muted)'}">${pct}%</span>
+          <div class="day-arrow">▶</div>
+        </div>
+      </div>
+      <div class="day-body" id="body-${di}">
+        <div class="day-body-inner">
+          ${d.items.map((item,ii)=>{
+            const s = SUBJECTS[item.sub];
+            const chk = completed[`${di}-${ii}`];
+            return `
+            <div class="topic-item${chk?' checked':''}" onclick="toggleItem(${di},${ii})" id="item-${di}-${ii}">
+              <div class="checkbox">${chk?'✓':''}</div>
+              <span class="topic-sub-label" style="background:${s.bg};color:${s.color};border:1px solid ${s.border}">${s.label||item.sub}</span>
+              <span class="topic-name">${item.topic}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+
+    container.appendChild(card);
+
+    // Auto-open today
+    if (isToday) setTimeout(()=>openDay(di), 400);
+  });
+
+  renderProgress();
+}
+
+// ---- TOGGLE DAY ----
+const openDays = new Set();
+function toggleDay(di) {
+  if(openDays.has(di)) closeDay(di); else openDay(di);
+}
+function openDay(di) {
+  openDays.add(di);
+  const body = document.getElementById(`body-${di}`);
+  const card = body.closest('.day-card');
+  if(body) body.style.maxHeight = body.scrollHeight + 'px';
+  if(card) card.classList.add('open');
+}
+function closeDay(di) {
+  openDays.delete(di);
+  const body = document.getElementById(`body-${di}`);
+  const card = body.closest('.day-card');
+  if(body) body.style.maxHeight = '0';
+  if(card) card.classList.remove('open');
+}
+
+// ---- TOGGLE ITEM ----
+let streakTimeout;
+function toggleItem(di, ii) {
+  const key = `${di}-${ii}`;
+  completed[key] = !completed[key];
+  saveState();
+
+  const el = document.getElementById(`item-${di}-${ii}`);
+  if(el) {
+    el.classList.toggle('checked', completed[key]);
+    el.querySelector('.checkbox').textContent = completed[key] ? '✓' : '';
+  }
+
+  // Update card state
+  const d = PLAN[di];
+  const doneItems = d.items.filter((_,ii2)=>completed[`${di}-${ii2}`]).length;
+  const allDone = doneItems === d.items.length;
+  const pct = Math.round(doneItems/d.items.length*100);
+
+  const body = document.getElementById(`body-${di}`);
+  const card = body?.closest('.day-card');
+  if(card) {
+    card.classList.toggle('done', allDone);
+    card.querySelector('.day-pct').textContent = pct + '%';
+    card.querySelector('.day-pct').style.color = pct===100?'#22c55e':pct>0?'#f59e0b':'var(--muted)';
+    const numEl = card.querySelector('.day-num');
+    if(numEl) numEl.textContent = allDone ? '✓' : PLAN[di].day;
+  }
+
+  // Streak animation
+  if(completed[key]) showStreak();
+  renderProgress();
+}
+
+// ---- STREAK BADGE ----
+const msgs = ['🔥 ممتاز!','⭐ أحسنت!','💪 هكذا!','🎯 في الطريق!','🚀 استمر!'];
+let streakT;
+function showStreak() {
+  const badge = document.getElementById('streak-badge');
+  badge.textContent = msgs[Math.floor(Math.random()*msgs.length)];
+  badge.classList.add('show');
+  clearTimeout(streakT);
+  streakT = setTimeout(()=>badge.classList.remove('show'), 2000);
+}
+
+// ---- PARTICLES ----
+(function() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for(let i=0; i<55; i++) {
+    particles.push({
+      x: Math.random()*1920,
+      y: Math.random()*1080,
+      vx: (Math.random()-0.5)*0.3,
+      vy: (Math.random()-0.5)*0.3,
+      r: Math.random()*1.5 + 0.3,
+      a: Math.random()*0.25 + 0.05,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(245,158,11,${p.a})`;
+      ctx.fill();
+    });
+
+    // Draw subtle connections
+    for(let i=0; i<particles.length; i++) {
+      for(let j=i+1; j<particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(245,158,11,${0.04*(1-dist/120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ---- INIT ----
+renderDays();
+</script>
+</body>
+</html>
