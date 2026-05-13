@@ -489,6 +489,154 @@
   ::-webkit-scrollbar-thumb { background: #1e293b; border-radius:3px; }
   ::-webkit-scrollbar-thumb:hover { background: #334155; }
 
+  /* ---- EDIT BUTTON on topic items ---- */
+  .edit-btn {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .topic-item:hover .edit-btn { opacity: 1; }
+  .edit-btn:hover { background: rgba(245,158,11,0.15); border-color: var(--gold); color: var(--gold); }
+
+  /* ---- DRAG HANDLE ---- */
+  .drag-handle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 4px;
+    cursor: grab;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    align-items: center;
+    justify-content: center;
+  }
+  .drag-handle:active { cursor: grabbing; }
+  .drag-handle-line {
+    width: 16px; height: 2px;
+    background: var(--muted);
+    border-radius: 2px;
+    transition: background 0.2s;
+    pointer-events: none;
+  }
+  .topic-item:hover .drag-handle { opacity: 1; }
+  .drag-handle:hover .drag-handle-line { background: var(--gold); }
+
+  /* Drag states */
+  .topic-item.dragging { opacity: 0.35; border-color: var(--gold) !important; }
+  .topic-item.drag-over-top {
+    border-top: 2px solid var(--gold) !important;
+    box-shadow: 0 -3px 10px var(--gold-glow);
+    transform: translateX(-2px);
+  }
+  .topic-item.drag-over-bottom {
+    border-bottom: 2px solid var(--gold) !important;
+    box-shadow: 0 3px 10px var(--gold-glow);
+    transform: translateX(-2px);
+  }
+
+  /* ---- ADD ITEM BUTTON ---- */
+  .add-item-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px dashed rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    text-align: right;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .add-item-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+
+  /* ---- EDIT MODAL ---- */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .edit-modal {
+    background: var(--bg2);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 18px;
+    padding: 28px 24px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 40px var(--gold-glow);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    direction: rtl;
+  }
+  .modal-overlay.open .edit-modal { transform: translateY(0) scale(1); }
+  .modal-title {
+    font-size: 16px; font-weight: 800; color: white;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal-field { margin-bottom: 14px; }
+  .modal-label {
+    font-size: 11px; letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 7px; display: block;
+  }
+  .modal-input, .modal-select {
+    width: 100%;
+    padding: 10px 13px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+  .modal-input:focus, .modal-select:focus { border-color: var(--gold); }
+  .modal-select option { background: #1e293b; }
+  .modal-actions {
+    display: flex; gap: 10px; margin-top: 20px;
+  }
+  .modal-btn {
+    flex: 1; padding: 10px;
+    border-radius: 10px; border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .modal-btn-save {
+    background: linear-gradient(135deg, var(--gold), #f97316);
+    color: #000;
+  }
+  .modal-btn-save:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .modal-btn-cancel {
+    background: var(--bg3); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .modal-btn-cancel:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .modal-btn-delete {
+    background: rgba(239,68,68,0.12); color: #ef4444;
+    border: 1px solid rgba(239,68,68,0.3); flex: 0 0 auto; padding: 10px 16px;
+  }
+  .modal-btn-delete:hover { background: rgba(239,68,68,0.2); }
+
   /* ---- ANIMATIONS ---- */
   @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
   @keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:translateY(0)} }
@@ -621,6 +769,30 @@
   <div class="moti-sub">كل خانة تحددها هي خطوة نحو النجاح · بالتوفيق 💪</div>
 </div>
 
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal-overlay">
+  <div class="edit-modal">
+    <div class="modal-title">✏️ تعديل المهمة</div>
+    <div class="modal-field">
+      <label class="modal-label">اسم المهمة</label>
+      <input type="text" class="modal-input" id="modal-topic" placeholder="أدخل اسم المهمة...">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">المادة</label>
+      <select class="modal-select" id="modal-sub"></select>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">نقل إلى يوم</label>
+      <select class="modal-select" id="modal-day"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-delete" onclick="deleteItem()">🗑 حذف</button>
+      <button class="modal-btn modal-btn-cancel" onclick="closeEditModal()">إلغاء</button>
+      <button class="modal-btn modal-btn-save" onclick="saveEditModal()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
 <!-- STREAK BADGE -->
 <div class="streak-badge" id="streak-badge">🔥 أحسنت!</div>
 
@@ -635,7 +807,7 @@ const SUBJECTS = {
   Philo:   { color:'#f97316', bg:'rgba(249,115,22,0.12)',  border:'rgba(249,115,22,0.35)', label:'الفلسفة' },
 };
 
-const PLAN = [
+const DEFAULT_PLAN = [
   { day:1,  date:'الثلاثاء 13 ماي',    items:[{sub:'Physique',topic:'Mécanique'},{sub:'SVT',topic:'Géologie'}] },
   { day:2,  date:'الأربعاء 14 ماي',    items:[{sub:'SVT',topic:'Géologie'},{sub:'Philo',topic:'مفهوم الشخص'}] },
   { day:3,  date:'الخميس 15 ماي',      items:[{sub:'SVT',topic:'Géologie'},{sub:'Math',topic:'Étude de fonction'}] },
@@ -657,6 +829,13 @@ const PLAN = [
   { day:19, date:'السبت 31 ماي',       items:[{sub:'Chimie',topic:'Acide-Base'},{sub:'English',topic:'Relative Pronouns'}] },
   { day:20, date:'الأحد 1 يونيو',      items:[{sub:'Chimie',topic:'Dosage'},{sub:'English',topic:'Word Formation'}] },
 ];
+
+// Load PLAN from localStorage or use default
+let PLAN = JSON.parse(localStorage.getItem('bac2026_plan') || 'null') || DEFAULT_PLAN.map(d=>({...d, items:d.items.map(i=>({...i}))}));
+
+function savePlan() {
+  localStorage.setItem('bac2026_plan', JSON.stringify(PLAN));
+}
 
 // Plan start date: May 13, 2026
 const PLAN_START = new Date(2026, 4, 13); // month is 0-indexed
@@ -758,7 +937,7 @@ function renderDays() {
     const allItems = d.items.length;
     const doneItems = d.items.filter((_,ii)=>completed[`${di}-${ii}`]).length;
     const pct = allItems ? Math.round(doneItems/allItems*100) : 0;
-    const allDone = doneItems === allItems;
+    const allDone = doneItems === allItems && allItems > 0;
 
     const card = document.createElement('div');
     card.className = `day-card${isToday?' today':''}${allDone?' done':''}${isPast&&!allDone?' past':''}`;
@@ -767,7 +946,22 @@ function renderDays() {
     // Subjects preview
     const subPills = [...new Set(d.items.map(i=>i.sub))].map(sub=>{
       const s = SUBJECTS[sub];
+      if(!s) return '';
       return `<span class="mini-pill" style="background:${s.bg};color:${s.color};border:1px solid ${s.border}">${s.label||sub}</span>`;
+    }).join('');
+
+    const itemsHTML = d.items.map((item,ii)=>{
+      const s = SUBJECTS[item.sub];
+      if(!s) return '';
+      const chk = completed[`${di}-${ii}`];
+      return `
+      <div class="topic-item${chk?' checked':''}" id="item-${di}-${ii}" data-di="${di}" data-ii="${ii}">
+        <div class="checkbox" onclick="toggleItem(${di},${ii})">${chk?'✓':''}</div>
+        <span class="topic-sub-label" style="background:${s.bg};color:${s.color};border:1px solid ${s.border}" onclick="toggleItem(${di},${ii})">${s.label||item.sub}</span>
+        <span class="topic-name" onclick="toggleItem(${di},${ii})">${item.topic}</span>
+        <button class="edit-btn" onclick="openEditModal(${di},${ii})" title="تعديل">✏️</button>
+        <div class="drag-handle" title="اسحب لإعادة الترتيب"><span class="drag-handle-line"></span><span class="drag-handle-line"></span></div>
+      </div>`;
     }).join('');
 
     card.innerHTML = `
@@ -786,16 +980,8 @@ function renderDays() {
       </div>
       <div class="day-body" id="body-${di}">
         <div class="day-body-inner">
-          ${d.items.map((item,ii)=>{
-            const s = SUBJECTS[item.sub];
-            const chk = completed[`${di}-${ii}`];
-            return `
-            <div class="topic-item${chk?' checked':''}" onclick="toggleItem(${di},${ii})" id="item-${di}-${ii}">
-              <div class="checkbox">${chk?'✓':''}</div>
-              <span class="topic-sub-label" style="background:${s.bg};color:${s.color};border:1px solid ${s.border}">${s.label||item.sub}</span>
-              <span class="topic-name">${item.topic}</span>
-            </div>`;
-          }).join('')}
+          ${itemsHTML}
+          <button class="add-item-btn" onclick="openAddModal(${di})">＋ إضافة مهمة</button>
         </div>
       </div>`;
 
@@ -806,6 +992,105 @@ function renderDays() {
   });
 
   renderProgress();
+  // Small delay so DOM is ready
+  setTimeout(initDragAndDrop, 0);
+}
+
+// ---- DRAG AND DROP ----
+let dragSrcDi = null, dragSrcIi = null, dragFromHandle = false;
+
+function initDragAndDrop() {
+  document.querySelectorAll('.topic-item[data-di]').forEach(item => {
+    const di = parseInt(item.dataset.di);
+    const ii = parseInt(item.dataset.ii);
+    const handle = item.querySelector('.drag-handle');
+
+    // Only allow drag via the handle
+    handle.addEventListener('mousedown', (e) => {
+      dragFromHandle = true;
+      item.setAttribute('draggable', 'true');
+      e.stopPropagation();
+    });
+
+    item.addEventListener('dragstart', (e) => {
+      if (!dragFromHandle) { e.preventDefault(); return; }
+      dragSrcDi = di; dragSrcIi = ii;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', `${di}-${ii}`);
+      setTimeout(() => item.classList.add('dragging'), 0);
+    });
+
+    item.addEventListener('dragend', () => {
+      dragFromHandle = false;
+      item.setAttribute('draggable', 'false');
+      item.classList.remove('dragging');
+      clearDragOver();
+      dragSrcDi = null; dragSrcIi = null;
+    });
+
+    item.addEventListener('dragover', (e) => {
+      if (dragSrcDi === null) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      clearDragOver();
+      const rect = item.getBoundingClientRect();
+      if (e.clientY < rect.top + rect.height / 2) item.classList.add('drag-over-top');
+      else item.classList.add('drag-over-bottom');
+    });
+
+    item.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (dragSrcDi === null) return;
+      const overTop = item.classList.contains('drag-over-top');
+      clearDragOver();
+      const tgtIi = overTop ? ii : ii + 1;
+      performMove(dragSrcDi, dragSrcIi, di, tgtIi);
+    });
+  });
+}
+
+function clearDragOver() {
+  document.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
+    el.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+}
+
+function rebuildCompleted(srcDi, srcIi, tgtDi, tgtIi) {
+  // tgtIi is the target insert position BEFORE any mutation
+  const adjustedTgt = (srcDi === tgtDi && srcIi < tgtIi) ? tgtIi - 1 : tgtIi;
+  const next = {};
+  Object.entries(completed).forEach(([key, val]) => {
+    const [kdi, kii] = key.split('-').map(Number);
+    if (kdi === srcDi && kii === srcIi) {
+      next[`${tgtDi}-${adjustedTgt}`] = val;
+    } else if (srcDi === tgtDi) {
+      if (kdi !== srcDi) { next[key] = val; return; }
+      let nii = kii;
+      if (srcIi < tgtIi && kii > srcIi && kii < tgtIi) nii = kii - 1;
+      else if (srcIi > tgtIi && kii >= tgtIi && kii < srcIi) nii = kii + 1;
+      next[`${kdi}-${nii}`] = val;
+    } else {
+      let ndi = kdi, nii = kii;
+      if (kdi === srcDi && kii > srcIi) nii = kii - 1;
+      else if (kdi === tgtDi && kii >= tgtIi) nii = kii + 1;
+      next[`${ndi}-${nii}`] = val;
+    }
+  });
+  completed = next;
+  saveState();
+}
+
+function performMove(srcDi, srcIi, tgtDi, tgtIi) {
+  // No-op check (same position)
+  if (srcDi === tgtDi && (srcIi === tgtIi || srcIi === tgtIi - 1)) return;
+  rebuildCompleted(srcDi, srcIi, tgtDi, tgtIi);
+  const [moved] = PLAN[srcDi].items.splice(srcIi, 1);
+  const adjustedTgt = (srcDi === tgtDi && srcIi < tgtIi) ? tgtIi - 1 : tgtIi;
+  PLAN[tgtDi].items.splice(adjustedTgt, 0, moved);
+  savePlan();
+  const wasOpen = new Set(openDays);
+  renderDays();
+  wasOpen.forEach(idx => openDay(idx));
 }
 
 // ---- TOGGLE DAY ----
@@ -929,6 +1214,112 @@ function showStreak() {
   }
   draw();
 })();
+
+// ---- EDIT MODAL ----
+let editCtx = null; // { di, ii } or { di, ii: -1 } for new
+
+function populateModalSelects(currentSub, currentDi) {
+  // Subject select
+  const subSel = document.getElementById('modal-sub');
+  subSel.innerHTML = Object.entries(SUBJECTS).map(([key,s])=>
+    `<option value="${key}" ${key===currentSub?'selected':''}>${s.label||key}</option>`
+  ).join('');
+  // Day select
+  const daySel = document.getElementById('modal-day');
+  daySel.innerHTML = PLAN.map((d,i)=>
+    `<option value="${i}" ${i===currentDi?'selected':''}>${d.day} — ${d.date}</option>`
+  ).join('');
+}
+
+function openEditModal(di, ii) {
+  editCtx = { di, ii };
+  const item = PLAN[di].items[ii];
+  document.getElementById('modal-topic').value = item.topic;
+  document.getElementById('edit-modal-overlay').querySelector('.modal-title').textContent = '✏️ تعديل المهمة';
+  document.querySelector('.modal-btn-delete').style.display = '';
+  populateModalSelects(item.sub, di);
+  document.getElementById('edit-modal-overlay').classList.add('open');
+}
+
+function openAddModal(di) {
+  editCtx = { di, ii: -1 };
+  document.getElementById('modal-topic').value = '';
+  document.getElementById('edit-modal-overlay').querySelector('.modal-title').textContent = '➕ إضافة مهمة';
+  document.querySelector('.modal-btn-delete').style.display = 'none';
+  populateModalSelects('SVT', di);
+  document.getElementById('edit-modal-overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('modal-topic').focus(), 300);
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal-overlay').classList.remove('open');
+  editCtx = null;
+}
+
+function saveEditModal() {
+  if (!editCtx) return;
+  const topic = document.getElementById('modal-topic').value.trim();
+  if (!topic) { document.getElementById('modal-topic').focus(); return; }
+  const sub   = document.getElementById('modal-sub').value;
+  const newDi = parseInt(document.getElementById('modal-day').value);
+  const { di, ii } = editCtx;
+
+  if (ii === -1) {
+    // Add new item
+    PLAN[newDi].items.push({ sub, topic });
+  } else {
+    // Check if moving to another day
+    if (newDi !== di) {
+      // Move: remove from current day, add to target day
+      const [moved] = PLAN[di].items.splice(ii, 1);
+      moved.topic = topic; moved.sub = sub;
+      PLAN[newDi].items.push(moved);
+      // Fix completed keys: shift keys for current day after removed index
+      const newCompleted = {};
+      Object.entries(completed).forEach(([key, val]) => {
+        const [kdi, kii] = key.split('-').map(Number);
+        if (kdi === di && kii === ii) return; // removed item
+        if (kdi === di && kii > ii) newCompleted[`${kdi}-${kii-1}`] = val;
+        else newCompleted[key] = val;
+      });
+      completed = newCompleted;
+      saveState();
+    } else {
+      PLAN[di].items[ii] = { sub, topic };
+    }
+  }
+  savePlan();
+  closeEditModal();
+  const wasOpen = new Set(openDays);
+  renderDays();
+  wasOpen.forEach(idx => openDay(idx));
+}
+
+function deleteItem() {
+  if (!editCtx || editCtx.ii === -1) return;
+  const { di, ii } = editCtx;
+  PLAN[di].items.splice(ii, 1);
+  // Fix completed keys
+  const newCompleted = {};
+  Object.entries(completed).forEach(([key, val]) => {
+    const [kdi, kii] = key.split('-').map(Number);
+    if (kdi === di && kii === ii) return;
+    if (kdi === di && kii > ii) newCompleted[`${kdi}-${kii-1}`] = val;
+    else newCompleted[key] = val;
+  });
+  completed = newCompleted;
+  saveState();
+  savePlan();
+  closeEditModal();
+  const wasOpen = new Set(openDays);
+  renderDays();
+  wasOpen.forEach(idx => openDay(idx));
+}
+
+// Close modal on overlay click
+document.getElementById('edit-modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeEditModal();
+});
 
 // ---- INIT ----
 renderDays();
